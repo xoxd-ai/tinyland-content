@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fromPackageRoot } from './package-root';
 import * as scheduledPublishing from '../src/scheduled-publishing/index.js';
 import type { ScheduledItem } from '../src/scheduled-publishing/index.js';
 
@@ -27,7 +28,7 @@ describe('scheduled publishing merge', () => {
   });
 
   it('declares the ./scheduled-publishing export in package.json', async () => {
-    const manifest = JSON.parse(await readFile('package.json', 'utf8'));
+    const manifest = JSON.parse(await readFile(fromPackageRoot('package.json'), 'utf8'));
     expect(manifest.exports['./scheduled-publishing']).toEqual({
       types: './dist/scheduled-publishing/index.d.ts',
       import: './dist/scheduled-publishing/index.js',

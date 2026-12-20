@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fromPackageRoot } from './package-root';
 import * as root from '../src/index.js';
 import * as videoThumbnails from '../src/video-thumbnails/index.js';
 
@@ -31,7 +32,7 @@ describe('video thumbnails merge', () => {
   });
 
   it('declares the ./video-thumbnails export in package.json', async () => {
-    const manifest = JSON.parse(await readFile('package.json', 'utf8'));
+    const manifest = JSON.parse(await readFile(fromPackageRoot('package.json'), 'utf8'));
     expect(manifest.exports['./video-thumbnails']).toEqual({
       types: './dist/video-thumbnails/index.d.ts',
       import: './dist/video-thumbnails/index.js',

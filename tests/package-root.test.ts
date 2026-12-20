@@ -27,7 +27,8 @@ describe('package file paths in source-contract tests (TIN-8469)', () => {
   });
 
   it('keeps every source-contract test off cwd-relative reads', async () => {
-    const tests = (await readdir(join(packageRoot, 'tests'))).filter((name) => name.endsWith('.test.ts'));
+    const tests = (await readdir(join(packageRoot, 'tests'), { recursive: true }))
+      .filter((name) => name.endsWith('.test.ts'));
     for (const name of tests) {
       const source = await readFile(join(packageRoot, 'tests', name), 'utf8');
       // A bare string literal handed to readFile or readdir resolves against cwd.
