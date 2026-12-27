@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { afterEach, describe, expect, it } from 'vitest';
+import { fromPackageRoot } from './package-root';
 import * as publishingHooks from '../src/publishing-hooks/index.js';
 
 // tummycrypt_tinyland_publishing_hooks was merged into this module. The
@@ -31,7 +32,7 @@ describe('publishing hooks merge', () => {
   });
 
   it('declares the ./publishing-hooks export in package.json', async () => {
-    const manifest = JSON.parse(await readFile('package.json', 'utf8'));
+    const manifest = JSON.parse(await readFile(fromPackageRoot('package.json'), 'utf8'));
     expect(manifest.exports['./publishing-hooks']).toEqual({
       types: './dist/publishing-hooks/index.d.ts',
       import: './dist/publishing-hooks/index.js',

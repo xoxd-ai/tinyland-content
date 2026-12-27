@@ -1,13 +1,14 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
+import { fromPackageRoot } from './package-root';
 
-const readText = (path: string) => readFile(path, 'utf8');
+const readText = (path: string) => readFile(fromPackageRoot(path), 'utf8');
 const release = 'ae836d8400d5784d74af4fecc020f225d1c2d08e';
 const candidatePath = 'docs/gf-v4-qualification.candidate.yml';
 
 async function workflowFiles(): Promise<string[]> {
   try {
-    return (await readdir('.github/workflows')).filter((name) => /\.ya?ml$/.test(name)).sort();
+    return (await readdir(fromPackageRoot('.github/workflows'))).filter((name) => /\.ya?ml$/.test(name)).sort();
   } catch (error) {
     // Git and Bazel runfiles omit a directory after its last workflow retires.
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
