@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1 — 2026-12-19
+
+Patch release for Bazel consumers. No package code changes.
+
+Fixed
+
+- `@tummycrypt_tinyland_content//:test` now passes when a consumer runs it as
+  an external repository. The GF qualification and release-metadata tests read
+  package files from the package root instead of the test's working directory,
+  which Bazel sets to the main repository's runfiles (TIN-8469).
+
 ## 0.4.0 — 2026-10-08
 
 Minor release that lands the retained owner-scoped candidate (5eb83e9, the
